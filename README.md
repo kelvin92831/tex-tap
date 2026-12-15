@@ -4,7 +4,7 @@ English | [繁體中文](README.zh-TW.md)
 
 A native macOS 13+ app that renders selected LaTeX math through **Services → Render LaTeX**. Supports Intel and Apple Silicon. The source selection is never replaced. Copy PNG explicitly replaces the clipboard with the resulting image.
 
-<p align="center"><img src="docs/images/preview.png" width="640" alt="TeXTap preview window showing the rendered Gaussian integral with Copy PNG, Save PNG and Close buttons"></p>
+<p align="center"><img src="docs/images/preview.png" width="420" alt="TeXTap floating card showing the rendered Gaussian integral with Copy, Save and close buttons"></p>
 
 ## Install
 
@@ -47,13 +47,13 @@ This is a Swift Package buildable with `swift build` or by opening `Package.swif
 2. Open **System Settings → Keyboard → Keyboard Shortcuts → Services**, expand **Text**, and enable **Render LaTeX**. You may assign a shortcut there.
 3. In an app that exposes selected text to macOS Services, select a math fragment, for example `\frac{a}{b} + \sqrt{x}`.
 4. Right-click and choose **Services → Render LaTeX**, or use the host app's **Services** menu.
-5. In the native preview choose **Copy PNG**, **Save PNG…**, or **Close**. White preview backing makes black math legible; the exported PNG has a transparent background and 16 logical pixels of padding at 2× resolution.
+5. A small card appears next to the pointer with the rendered math. The app you were in stays active, so you can keep reading or typing. Choose **Copy** to put the PNG on the clipboard or **Save…** to save it; click anywhere else, switch apps, or click **×** to close the card. Rendering another formula replaces it. The math is shown on white so black ink stays legible; the exported PNG has a transparent background and 16 logical pixels of padding at 2× resolution.
 
 Raw math and one outer pair of `$…$`, `$$…$$`, `\(…\)`, or `\[…\]` are accepted. Whitespace is trimmed. Math is rendered in display style. Empty input and invalid/unsupported TeX show a short error with export disabled. Oversized input (over 16,384 characters) and images over 4096 logical pixels per side are rejected. Supported packages are base, AMS, newcommand, and undefined-command detection. Full documents, external files, HTML macros, URL macros, dynamic packages and arbitrary LaTeX packages are unsupported.
 
 Services availability depends on the source app, selection type, and its context menu. Some apps provide Services only in their main menu; others do not expose selected text at all. This does not work in every app. Finder `.tex` files are not an input workflow.
 
-If the service is missing: confirm the app is in Applications and has been launched, enable it in Keyboard settings, then quit/reopen the source app. If necessary run `/System/Library/CoreServices/pbs -flush` and log out/in. Avoid keeping multiple installed copies of TeXTap.
+If the service is missing: confirm the app is in Applications and has been launched, enable it in Keyboard settings, then quit/reopen the source app. If necessary run `/System/Library/CoreServices/pbs -flush` and log out/in. Avoid keeping multiple copies of TeXTap, including the one left in Downloads after unzipping: macOS may pick any copy to provide the service, and a quarantined copy in Downloads will not start. Delete extra copies.
 
 ## Privacy and security
 

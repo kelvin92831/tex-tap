@@ -32,16 +32,18 @@ These are development-only tools, not app dependencies.
 | --- | --- |
 | `validate.py` | Passed |
 | Universal build | Passed: x86_64 + arm64, minimum macOS 13.0, `codesign --verify` OK |
-| `swift test` | Passed on Apple Silicon (macOS 27) and in CI on Intel (macOS 15) |
+| `swift test` | 21 tests (layout, floating card, formula, renderer) pass on Apple Silicon (macOS 27); CI on Intel (macOS 15) passed through v0.1.2 |
 | Install from Release | Browser download, move to Applications and **Open Anyway** work as described in the README |
-| Services | Registered after install; **Render LaTeX** opens a preview |
-| Preview | Valid formulas render; invalid input shows an error with Copy/Save disabled |
-| Copy PNG | Clipboard PNG is 2× resolution with a transparent background |
-| Save PNG | Works |
-| Dark appearance | Preview remains legible |
+| Services | Registered after install; **Render LaTeX** shows the floating card |
+| Floating card | Appears 8 pt right of and 16 pt below the pointer; valid, wide and short formulas fit; invalid and empty input show an error with Copy/Save disabled |
+| Source app keeps focus | TextEdit and the Dia browser stay frontmost after the service runs, both with TeXTap running and on a cold launch. macOS briefly activates TeXTap (about 0.1–0.3 s) before focus is handed back |
+| Dismissal | Closes when another app becomes active; a second render replaces the card. Clicking outside and the × button need a manual check |
+| Copy PNG | Copy writes the PNG and shows "Copied" (automated test). The clipboard PNG is 2× resolution with a transparent background (checked with v0.1.x) |
+| Save PNG | Worked in v0.1.x; Save from the floating card needs a manual check |
+| Dark appearance | Card uses the dark material; math stays on a white plate and remains legible |
 | Selection intact | No `NSReturnTypes` are declared, so the service cannot replace the selection |
 | Offline | Enforced by the CSP (`connect-src 'none'`) and disabled package loading; not tested with networking disconnected |
-| Service during first-run dialog | The dialog is dismissed and the preview opens; the app does not hang |
+| Service during first-run dialog | v0.1.x: the dialog is dismissed and the preview opens; the app does not hang |
 
 Manual UI checks were done on Apple Silicon with macOS 27.
 
@@ -50,6 +52,7 @@ Manual UI checks were done on Apple Silicon with macOS 27.
 - macOS 13
 - Services and preview UI on Intel hardware (only the automated tests run there, in CI)
 - Keyboard accessibility
+- Floating card: clicking outside, the × button, Save, full-screen apps, Stage Manager and multiple displays (need real clicks)
 - Notarized distribution
 
 The linker warns that `libswiftCompatibilityPacks.a` lacks an x86_64 slice. The x86_64 build runs correctly under Rosetta and the tests pass on Intel in CI.
@@ -63,6 +66,8 @@ On macOS 13 and a current macOS, on Intel and Apple Silicon:
 - Confirm the source selection is unchanged
 - Paste a copied PNG and check its transparency
 - Save, cancel and overwrite
-- Invoke repeatedly and close windows
+- Invoke repeatedly: the new card replaces the old one; click outside, switch apps and press × to close it
+- Confirm the source app keeps focus (a text field keeps its caret) on a warm and a cold launch
+- Save from the card and confirm focus returns to the source app
 - Render with networking disconnected
 - Check dark appearance, large formulas and keyboard accessibility

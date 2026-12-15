@@ -32,16 +32,18 @@ NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
 | --- | --- |
 | `validate.py` | 通過 |
 | Universal 建置 | 通過：x86_64 + arm64、最低 macOS 13.0、`codesign --verify` 正常 |
-| `swift test` | 在 Apple Silicon（macOS 27）通過；CI 在 Intel（macOS 15）通過 |
+| `swift test` | 21 項測試（版面、浮動卡片、數學式、算繪器）在 Apple Silicon（macOS 27）通過；CI 在 Intel（macOS 15）通過至 v0.1.2 |
 | 從 Release 安裝 | 以瀏覽器下載、移到 Applications、**強制打開**，流程與 README 說明一致 |
-| 服務 | 安裝後已註冊；**Render LaTeX** 會開啟預覽 |
-| 預覽 | 有效數學式正確算繪；無效輸入顯示錯誤並停用 Copy/Save |
-| Copy PNG | 剪貼簿中的 PNG 為 2× 解析度、透明背景 |
-| Save PNG | 正常 |
-| 深色模式 | 預覽仍清楚可讀 |
+| 服務 | 安裝後已註冊；**Render LaTeX** 會顯示浮動卡片 |
+| 浮動卡片 | 出現在游標右方 8 pt、下方 16 pt；有效、寬與短的數學式皆完整顯示；無效與空白輸入顯示錯誤並停用 Copy/Save |
+| 來源 App 保持焦點 | 服務執行後，TextEdit 與 Dia 瀏覽器仍在前景，TeXTap 已在執行或冷啟動皆然。macOS 會短暫啟用 TeXTap（約 0.1–0.3 秒）後交還焦點 |
+| 關閉 | 其他 App 變成作用中時關閉；再次算繪會取代卡片。點擊外部與 × 按鈕需手動確認 |
+| Copy PNG | Copy 會寫入 PNG 並顯示「Copied」（自動化測試）。剪貼簿中的 PNG 為 2× 解析度、透明背景（以 v0.1.x 確認） |
+| Save PNG | v0.1.x 正常；從浮動卡片儲存需手動確認 |
+| 深色模式 | 卡片使用深色材質；數學式維持在白色底上，清楚可讀 |
 | 選取內容不變 | 未宣告 `NSReturnTypes`，服務無法取代選取內容 |
 | 離線 | 由 CSP（`connect-src 'none'`）與停用套件載入保證；尚未在斷網狀態下實測 |
-| 首次啟動對話框開啟時呼叫服務 | 對話框會關閉、預覽正常開啟，App 不會卡住 |
+| 首次啟動對話框開啟時呼叫服務 | v0.1.x：對話框會關閉、預覽正常開啟，App 不會卡住 |
 
 手動 UI 檢查是在 Apple Silicon、macOS 27 上進行。
 
@@ -50,6 +52,7 @@ NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
 - macOS 13
 - Intel 實機上的服務與預覽介面（Intel 目前只在 CI 跑自動化測試）
 - 鍵盤無障礙操作
+- 浮動卡片：點擊外部、× 按鈕、Save、全螢幕 App、幕前調度與多螢幕（需實際點擊）
 - 經公證的散布版本
 
 連結器會警告 `libswiftCompatibilityPacks.a` 缺少 x86_64。x86_64 版本在 Rosetta 下運作正常，CI 在 Intel 上的測試也通過。
@@ -63,6 +66,8 @@ NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
 - 確認原本的選取內容沒有改變
 - 貼上複製的 PNG 並檢查透明度
 - 儲存、取消與覆寫
-- 重複呼叫並關閉視窗
+- 重複呼叫：新卡片會取代舊卡片；點擊外部、切換 App 與按 × 皆可關閉
+- 確認來源 App 保持焦點（文字欄位的游標仍在），TeXTap 已在執行與冷啟動皆需確認
+- 從卡片儲存，並確認焦點回到來源 App
 - 在斷網狀態下算繪
 - 檢查深色模式、大型數學式與鍵盤無障礙操作
