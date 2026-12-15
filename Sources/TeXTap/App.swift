@@ -66,7 +66,7 @@ final class PreviewController: NSObject, NSWindowDelegate {
         super.init()
         window.title = "TeXTap Preview"; window.delegate = self; window.isReleasedWhenClosed = false
         window.minSize = NSSize(width: 420, height: 260)
-        imageView.imageScaling = .scaleProportionallyUpOrDown
+        imageView.imageScaling = .scaleProportionallyDown
         imageView.wantsLayer = true; imageView.layer?.backgroundColor = NSColor.white.cgColor
         copy.target = self; copy.action = #selector(copyPNG)
         save.target = self; save.action = #selector(savePNG)
@@ -74,6 +74,13 @@ final class PreviewController: NSObject, NSWindowDelegate {
         let close = NSButton(title: "Close", target: self, action: #selector(closePreview)); close.keyEquivalent = "\u{1b}"
         let buttons = NSStackView(views: [copy, save, close]); buttons.spacing = 12
         let stack = NSStackView(views: [imageView, status, buttons]); stack.orientation = .vertical; stack.spacing = 16
+        // Let the image area absorb extra space instead of leaving a gap below the buttons.
+        stack.distribution = .fill
+        imageView.setContentHuggingPriority(.init(1), for: .vertical)
+        // A wide formula shrinks to fit rather than widening the window.
+        imageView.setContentCompressionResistancePriority(.init(1), for: .horizontal)
+        imageView.setContentCompressionResistancePriority(.init(1), for: .vertical)
+        for view in [status, buttons] as [NSView] { view.setContentHuggingPriority(.required, for: .vertical) }
         stack.translatesAutoresizingMaskIntoConstraints = false
         let content = window.contentView!; content.addSubview(stack)
         NSLayoutConstraint.activate([stack.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 20), stack.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -20), stack.topAnchor.constraint(equalTo: content.topAnchor, constant: 20), stack.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -20), imageView.widthAnchor.constraint(equalTo: stack.widthAnchor), imageView.heightAnchor.constraint(greaterThanOrEqualToConstant: 120)])
