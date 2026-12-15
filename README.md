@@ -1,5 +1,7 @@
 # TeXTap
 
+English | [繁體中文](README.zh-TW.md)
+
 A native macOS 13+ app that renders selected LaTeX math through **Services → Render LaTeX**. Supports Intel and Apple Silicon. The source selection is never replaced. Copy PNG explicitly replaces the clipboard with the resulting image.
 
 ## Build and install
@@ -10,6 +12,12 @@ On a Mac with Xcode 15+ (or compatible Command Line Tools) selected:
 swift test
 bash scripts/build-app.sh
 open dist
+```
+
+If Command Line Tools are the active developer directory, `swift test` cannot find XCTest. Point only this command at Xcode instead of changing `xcode-select` globally (accept the Xcode license first with `sudo /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -license accept`):
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 ```
 
 Move `dist/TeXTap.app` into `/Applications` or `~/Applications`, then launch it once. The build produces a universal, ad-hoc signed app. It is not notarized or Developer ID signed; public distribution requires signing and notarization. Do not disable Gatekeeper globally. CI artifacts are development builds; for a local install, building from source is recommended.
@@ -52,10 +60,29 @@ NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
 
 These are development-only tools, not app dependencies. The smoke test checks PNG output, alpha padding, black pixels, unsupported command rejection, structured-input isolation and absence of network requests.
 
-GitHub Actions runs the Python and macOS checks on `macos-latest` and uploads the universal app. The project was authored in Linux/WSL without Xcode or a macOS SDK. Native compilation, WebKit tests, signing and Services invocation must be confirmed on macOS; CI configuration alone is not a successful CI run.
+GitHub Actions runs the Python and macOS checks on `macos-latest` and uploads the universal app.
 
-Local Linux validation passed the Python asset/policy/plist checks, JavaScript and shell syntax checks, and the Chromium smoke test against the vendored renderer (valid PNGs, black ink, transparent padding, invalid/unsafe input rejection, injection isolation, zero network requests). Native Swift tests and app builds have not been run here.
+### Test status
 
-Before release, test on macOS 13 and a current macOS, on Intel and Apple Silicon: install/enable Services, invoke from TextEdit and another compatible app, check all delimiter styles and invalid input, confirm selection remains intact, copy/paste PNG transparency, save/cancel/overwrite, repeated invocations and window closure, and render with networking disconnected. Verify keyboard accessibility, dark appearance, large formula handling, and notarized distribution separately.
+The project was authored in Linux/WSL. Linux validation passed the Python asset/policy/plist checks, JavaScript and shell syntax checks, and the Chromium smoke test against the vendored renderer.
+
+Tested on real hardware on 2026-12-15 (macOS 27.0.1, Apple Silicon):
+
+| Area | Result |
+| --- | --- |
+| `validate.py` | Passed |
+| Universal build | Passed: x86_64 + arm64, minimum macOS 13.0, `codesign --verify` OK |
+| `swift test` | 5/5 passed (normalization and real WKWebView PNG tests) |
+| Renderer on x86_64 | Passed under Rosetta |
+| Services | Registered after install; **Render LaTeX** opens a preview |
+| Preview | Valid formulas render; invalid input shows an error with Copy/Save disabled |
+| Copy PNG | Clipboard PNG is 2× resolution with a transparent background |
+| Save PNG | Works |
+| Dark appearance | Preview remains legible |
+| Selection intact | No `NSReturnTypes` are declared, so the service cannot replace the selection |
+| Offline | Enforced by the CSP (`connect-src 'none'`) and disabled package loading; not tested with networking disconnected |
+| Service during first-run dialog | The dialog is dismissed and the preview opens; the app does not hang |
+
+Not yet tested: Intel hardware, macOS 13, keyboard accessibility, and notarized distribution. The linker warns that `libswiftCompatibilityPacks.a` lacks an x86_64 slice; the x86_64 build ran correctly under Rosetta, but this should be confirmed on Intel hardware.
 
 MIT licensed app code; MathJax has its own Apache 2.0 license. See [third-party notices](THIRD_PARTY_NOTICES.md).
