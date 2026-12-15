@@ -4,7 +4,22 @@ English | [繁體中文](README.zh-TW.md)
 
 A native macOS 13+ app that renders selected LaTeX math through **Services → Render LaTeX**. Supports Intel and Apple Silicon. The source selection is never replaced. Copy PNG explicitly replaces the clipboard with the resulting image.
 
-## Build and install
+## Install
+
+1. Download `TeXTap-vX.Y.Z.zip` from [Releases](../../releases/latest) and unzip it.
+2. Move `TeXTap.app` into `/Applications` or `~/Applications` **before** opening it. Services are not registered for an app launched from Downloads.
+3. Open it. TeXTap is not notarized because it is not signed with a paid Apple Developer ID, so macOS will say it cannot verify the developer. Choose **Done**, not **Move to Trash**.
+4. Open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to TeXTap. Confirm with your password, then choose **Open**. This is only needed once.
+
+Alternatively, remove the download quarantine flag for this app only:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/TeXTap.app
+```
+
+Do not disable Gatekeeper globally. To check the download, compare `shasum -a 256 TeXTap-vX.Y.Z.zip` with the `.sha256` file attached to the release. If you prefer not to run an unsigned binary, build it from source instead.
+
+## Build from source
 
 On a Mac with Xcode 15+ (or compatible Command Line Tools) selected:
 
@@ -20,7 +35,7 @@ If Command Line Tools are the active developer directory, `swift test` cannot fi
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 ```
 
-Move `dist/TeXTap.app` into `/Applications` or `~/Applications`, then launch it once. The build produces a universal, ad-hoc signed app. It is not notarized or Developer ID signed; public distribution requires signing and notarization. Do not disable Gatekeeper globally. CI artifacts are development builds; for a local install, building from source is recommended.
+Move `dist/TeXTap.app` into `/Applications` or `~/Applications`, then launch it once. The build produces a universal, ad-hoc signed app. A locally built app has no quarantine flag, so it opens without the Gatekeeper steps above.
 
 This is a Swift Package buildable with `swift build` or by opening `Package.swift` in Xcode. Use the build script to produce the actual `.app` with its Services registration; a bare SwiftPM executable does not register Services.
 

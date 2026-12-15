@@ -3,6 +3,8 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   build-test:
     runs-on: macos-15-intel
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Portable asset and policy checks
@@ -15,3 +17,19 @@ jobs:
         with:
           name: TeXTap-universal
           path: dist/TeXTap.app
+      - name: Publish release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' TeXTap-Info.plist)
+          if [ "v$version" != "$TAG" ]; then
+            echo "Tag $TAG does not match CFBundleShortVersionString $version" >&2; exit 1
+          fi
+          zip="TeXTap-$TAG.zip"
+          # ditto keeps the bundle structure and ad-hoc signature intact.
+          (cd dist && ditto -c -k --keepParent TeXTap.app "../$zip")
+          shasum -a 256 "$zip" > "$zip.sha256"
+          notes="Unsigned build (ad-hoc signed, not notarized). Before first launch, see Install in the README: https://github.com/${{ github.repository }}#install"
+          gh release create "$TAG" "$zip" "$zip.sha256" --title "TeXTap $TAG" --notes "$notes" --generate-notes

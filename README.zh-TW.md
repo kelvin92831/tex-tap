@@ -4,7 +4,22 @@
 
 原生 macOS 13 以上的 App，透過 **服務 → Render LaTeX** 將選取的 LaTeX 數學式算繪成圖片。支援 Intel 與 Apple Silicon。原本選取的文字永遠不會被取代；只有按下 Copy PNG 時才會以產生的圖片取代剪貼簿內容。
 
-## 建置與安裝
+## 安裝
+
+1. 從 [Releases](../../releases/latest) 下載 `TeXTap-vX.Y.Z.zip` 並解壓縮。
+2. **開啟前**先將 `TeXTap.app` 移到 `/Applications` 或 `~/Applications`。直接從「下載項目」啟動的 App 不會註冊服務。
+3. 開啟 App。TeXTap 沒有使用付費的 Apple Developer ID 簽署，因此未經公證，macOS 會顯示無法驗證開發者。請選擇 **完成**，不要選 **丟到垃圾桶**。
+4. 開啟 **系統設定 → 隱私權與安全性**，捲動到 **安全性**，按下 TeXTap 旁的 **強制打開**。輸入密碼確認後選擇 **打開**。這個步驟只需要做一次。
+
+也可以只針對這個 App 移除下載隔離標記：
+
+```sh
+xattr -dr com.apple.quarantine /Applications/TeXTap.app
+```
+
+請勿全域停用 Gatekeeper。如需驗證下載檔，請將 `shasum -a 256 TeXTap-vX.Y.Z.zip` 的結果與 Release 附帶的 `.sha256` 檔比對。如果不想執行未簽署的程式，請改為從原始碼建置。
+
+## 從原始碼建置
 
 在已選用 Xcode 15 以上（或相容的 Command Line Tools）的 Mac 上：
 
@@ -20,7 +35,7 @@ open dist
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 ```
 
-將 `dist/TeXTap.app` 移到 `/Applications` 或 `~/Applications`，然後啟動一次。建置結果是 universal、ad-hoc 簽署的 App，沒有經過公證（notarization），也不是 Developer ID 簽署；公開散布前必須完成簽署與公證。請勿全域停用 Gatekeeper。CI 產物僅供開發使用；本機安裝建議從原始碼自行建置。
+將 `dist/TeXTap.app` 移到 `/Applications` 或 `~/Applications`，然後啟動一次。建置結果是 universal、ad-hoc 簽署的 App。本機建置的 App 沒有下載隔離標記，因此不需要上述 Gatekeeper 步驟即可開啟。
 
 本專案是 Swift Package，可用 `swift build` 建置，或直接以 Xcode 開啟 `Package.swift`。要產生含有服務註冊的 `.app`，請使用建置腳本；單純的 SwiftPM 執行檔不會註冊服務。
 
