@@ -14,6 +14,7 @@ cp TeXTap-Info.plist "$app/Contents/Info.plist"
 # Renderer resolves installed resources here before the SwiftPM development fallback.
 cp -R "$arm_bin/TeXTap_TeXTap.bundle" "$app/Contents/Resources/"
 codesign --force --sign - "$app"
-lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/TeXTap"
+# -verify_arch consumes all following arguments as architecture names.
+lipo "$app/Contents/MacOS/TeXTap" -verify_arch arm64 x86_64
 codesign --verify --deep --strict "$app"
 echo "Built $app (ad-hoc signed, not notarized)"

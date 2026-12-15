@@ -2,6 +2,7 @@
 """Portable bundle integrity and security policy checks; no macOS SDK required."""
 import hashlib
 import plistlib
+import shlex
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 resources = root / 'Sources/TeXTap/Resources'
@@ -22,4 +23,9 @@ for src in re.findall(r'<script src="([^"]+)"', html):
 js = (resources / 'renderer.js').read_text()
 assert "packages: ['base', 'ams', 'newcommand', 'noundefined']" in js
 assert 'innerHTML' not in js
-print('PASS: MathJax checksum/license, Services plist, local script assets, CSP and package allowlist')
+build_script = (root / 'scripts/build-app.sh').read_text()
+lipo_checks = [shlex.split(line) for line in build_script.splitlines()
+               if line.lstrip().startswith('lipo ') and '-verify_arch' in line]
+assert lipo_checks == [['lipo', '$app/Contents/MacOS/TeXTap', '-verify_arch', 'arm64', 'x86_64']], \
+    'lipo verification must put the app binary before -verify_arch, followed by both architectures'
+print('PASS: MathJax checksum/license, Services plist, local script assets, CSP, package allowlist and lipo verification syntax')
