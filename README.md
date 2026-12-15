@@ -73,7 +73,7 @@ bash scripts/build-app.sh   # macOS: universal bundle and signature checks
 
 The app icon is drawn by `scripts/make-icon.swift`; run `swift scripts/make-icon.swift` to regenerate `Assets/AppIcon.icns` after changing it.
 
-GitHub Actions runs these checks on every push and pull request and uploads the universal app as a build artifact. An optional Chromium smoke test for the renderer and the full test status are described in [docs/TESTING.md](docs/TESTING.md).
+GitHub Actions runs these checks on every push and pull request and uploads the universal app as a build artifact. An optional Chromium smoke test for the renderer and the full test status are described in [docs/TESTING.md](docs/TESTING.md). To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

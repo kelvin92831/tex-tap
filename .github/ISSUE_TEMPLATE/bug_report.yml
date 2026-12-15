@@ -1,0 +1,66 @@
+name: Bug report / 錯誤回報
+description: TeXTap rendered something wrong, crashed, or behaved unexpectedly. / TeXTap 算繪錯誤、當機或行為異常。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or Traditional Chinese are both fine. / 感謝回報！英文或繁體中文皆可。
+        If **Render LaTeX** does not appear in one specific app, use the **App compatibility** template instead. / 如果是在特定 App 中找不到 **Render LaTeX**，請改用 **App 相容性** 範本。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / 發生了什麼事？
+      description: What did you expect, and what happened instead? / 你預期的結果是什麼？實際發生了什麼？
+    validations:
+      required: true
+  - type: textarea
+    id: formula
+    attributes:
+      label: Formula / 數學式
+      description: The exact text you selected, if relevant. / 相關的話，請貼上你選取的原始文字。
+      render: latex
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 重現步驟
+      placeholder: |
+        1. Open TextEdit and select ...
+        2. Choose Services → Render LaTeX
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: TeXTap version / TeXTap 版本
+      description: Finder → TeXTap.app → Get Info, or the release you downloaded. / 在 Finder 對 TeXTap.app 按「取得資訊」，或下載的 Release 版本。
+      placeholder: v0.1.2
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version / macOS 版本
+      placeholder: macOS 15.2
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Mac
+      options:
+        - Apple Silicon
+        - Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it? / 安裝方式
+      options:
+        - Downloaded from Releases / 從 Releases 下載
+        - Built from source / 從原始碼建置
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / 截圖
+      description: Drag images here if they help. / 如有幫助，請將圖片拖曳到這裡。

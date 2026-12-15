@@ -1,0 +1,47 @@
+name: App compatibility / App 相容性
+description: Render LaTeX is missing or does nothing in a specific app. / 在特定 App 中找不到 Render LaTeX 或沒有反應。
+labels: [app-compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some apps do not expose selected text to macOS Services, which TeXTap cannot change. Reports still help us document which apps work. / 有些 App 不會把選取的文字提供給 macOS 服務，這是 TeXTap 無法改變的。不過你的回報能幫助我們整理哪些 App 可以使用。
+  - type: input
+    id: app
+    attributes:
+      label: App name and version / App 名稱與版本
+      placeholder: Notion 3.4, Safari 18, VS Code 1.96 ...
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happens? / 發生什麼情況？
+      options:
+        - Render LaTeX is not in the right-click Services menu / 右鍵「服務」選單中沒有 Render LaTeX
+        - Render LaTeX is not in the app's Services menu either / App 選單列的「服務」中也沒有
+        - It appears but nothing happens / 有出現但沒有反應
+        - The preview opens with an error / 預覽視窗開啟但顯示錯誤
+        - Other / 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checks / 已確認事項
+      options:
+        - label: Render LaTeX is enabled in System Settings → Keyboard → Keyboard Shortcuts → Services → Text / 已在 系統設定 → 鍵盤 → 鍵盤快速鍵 → 服務 → 文字 中啟用 Render LaTeX
+        - label: Render LaTeX works in TextEdit / Render LaTeX 在 TextEdit 中可以使用
+        - label: I quit and reopened the app after enabling the service / 啟用服務後已結束並重新開啟該 App
+  - type: input
+    id: version
+    attributes:
+      label: TeXTap and macOS version / TeXTap 與 macOS 版本
+      placeholder: TeXTap v0.1.2, macOS 15.2
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? / 其他補充
+      description: What kind of text you selected (editor, code block, web page, PDF ...). / 你選取的是哪種文字（編輯器、程式碼區塊、網頁、PDF……）。

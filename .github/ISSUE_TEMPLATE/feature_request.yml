@@ -1,0 +1,24 @@
+name: Feature request / 功能建議
+description: Suggest an improvement. / 提出改進建議。
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TeXTap stays offline and small on purpose: no network access, no full LaTeX compilation, and only a fixed set of TeX packages. Ideas that fit within that are most likely to be accepted. / TeXTap 刻意保持離線與精簡：不連網、不做完整 LaTeX 編譯，只支援固定的 TeX 套件。符合這些原則的建議最有機會被採納。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve? / 這能解決什麼問題？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen? / 你希望怎麼運作？
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered / 考慮過的其他做法

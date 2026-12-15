@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Install and troubleshooting guide / 安裝與疑難排解
+    url: https://github.com/kelvin92831/tex-tap#install
+    about: Gatekeeper warnings, enabling the service, and a missing Services menu item. / Gatekeeper 警告、啟用服務、找不到服務選項。
+  - name: Report a security vulnerability / 回報安全漏洞
+    url: https://github.com/kelvin92831/tex-tap/security/advisories/new
+    about: Please report security issues privately, not as a public issue. / 安全問題請私下回報，不要開公開 issue。
