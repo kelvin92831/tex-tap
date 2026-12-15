@@ -42,47 +42,20 @@ If the service is missing: confirm the app is in Applications and has been launc
 
 Rendering uses a bundled, pinned MathJax 3.2.2 SVG renderer in a nonpersistent WKWebView. There is no CDN, runtime network dependency, telemetry, formula logging, external tool execution, or full LaTeX compilation. Formula content is passed as structured JavaScript arguments, never HTML or executable code. A restrictive Content Security Policy blocks network connections and external resources; navigation accepts file loads only. TeX packages that can load resources or inject markup are disabled. SVG glyph paths are rasterized locally to PNG. Formula content is transient in process memory; Save writes only the PNG to your chosen location. The application does not retain a history.
 
-## Validation
+## Compatibility
+
+Tested on Apple Silicon with macOS 27; CI builds and runs the test suite on Intel with macOS 15. macOS 13 has not been tested yet. Reports from other setups are welcome. See [docs/TESTING.md](docs/TESTING.md) for details.
+
+## Development
 
 ```sh
 python3 scripts/validate.py  # portable asset, policy and plist checks
-swift test                  # macOS: normalization and actual WKWebView PNG tests
+swift test                  # macOS: normalization and real WKWebView PNG tests
 bash scripts/build-app.sh   # macOS: universal bundle and signature checks
 ```
 
-An optional Linux/Chromium smoke test exercises the actual bundled renderer (not a WebKit substitute):
+GitHub Actions runs these checks on every push and pull request and uploads the universal app as a build artifact. An optional Chromium smoke test for the renderer and the full test status are described in [docs/TESTING.md](docs/TESTING.md).
 
-```sh
-npm install --prefix /tmp/textap-check playwright@1.58.2
-/tmp/textap-check/node_modules/.bin/playwright install chromium
-NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
-```
-
-These are development-only tools, not app dependencies. The smoke test checks PNG output, alpha padding, black pixels, unsupported command rejection, structured-input isolation and absence of network requests.
-
-GitHub Actions runs the Python and macOS checks on `macos-latest` and uploads the universal app.
-
-### Test status
-
-The project was authored in Linux/WSL. Linux validation passed the Python asset/policy/plist checks, JavaScript and shell syntax checks, and the Chromium smoke test against the vendored renderer.
-
-Tested on real hardware on 2026-12-15 (macOS 27.0.1, Apple Silicon):
-
-| Area | Result |
-| --- | --- |
-| `validate.py` | Passed |
-| Universal build | Passed: x86_64 + arm64, minimum macOS 13.0, `codesign --verify` OK |
-| `swift test` | 5/5 passed (normalization and real WKWebView PNG tests) |
-| Renderer on x86_64 | Passed under Rosetta |
-| Services | Registered after install; **Render LaTeX** opens a preview |
-| Preview | Valid formulas render; invalid input shows an error with Copy/Save disabled |
-| Copy PNG | Clipboard PNG is 2× resolution with a transparent background |
-| Save PNG | Works |
-| Dark appearance | Preview remains legible |
-| Selection intact | No `NSReturnTypes` are declared, so the service cannot replace the selection |
-| Offline | Enforced by the CSP (`connect-src 'none'`) and disabled package loading; not tested with networking disconnected |
-| Service during first-run dialog | The dialog is dismissed and the preview opens; the app does not hang |
-
-Not yet tested: Intel hardware, macOS 13, keyboard accessibility, and notarized distribution. The linker warns that `libswiftCompatibilityPacks.a` lacks an x86_64 slice; the x86_64 build ran correctly under Rosetta, but this should be confirmed on Intel hardware.
+## License
 
 MIT licensed app code; MathJax has its own Apache 2.0 license. See [third-party notices](THIRD_PARTY_NOTICES.md).

@@ -42,7 +42,11 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 
 算繪使用內建、固定版本的 MathJax 3.2.2 SVG 算繪器，執行於非持久性的 WKWebView 中。沒有 CDN、執行期網路依賴、遙測、數學式紀錄、外部工具執行，也不做完整 LaTeX 編譯。數學式內容以結構化 JavaScript 參數傳遞，絕不會成為 HTML 或可執行程式碼。嚴格的 Content Security Policy 封鎖網路連線與外部資源；導覽只接受載入本機檔案。可能載入資源或注入標記的 TeX 套件皆已停用。SVG 字形路徑在本機點陣化為 PNG。數學式內容只暫存在行程記憶體中；Save 只會把 PNG 寫到你選擇的位置。App 不保留任何歷史紀錄。
 
-## 驗證
+## 相容性
+
+已在 Apple Silicon、macOS 27 上實測；CI 在 Intel、macOS 15 上建置並執行測試。尚未在 macOS 13 上測試，歡迎回報其他環境的使用結果。詳見 [docs/TESTING.zh-TW.md](docs/TESTING.zh-TW.md)。
+
+## 開發
 
 ```sh
 python3 scripts/validate.py  # 可攜的資源、政策與 plist 檢查
@@ -50,39 +54,8 @@ swift test                  # macOS：正規化與實際 WKWebView PNG 測試
 bash scripts/build-app.sh   # macOS：universal bundle 與簽署檢查
 ```
 
-另有選用的 Linux/Chromium 冒煙測試，直接執行內建的算繪器（而非 WebKit 替代品）：
+GitHub Actions 會在每次 push 與 pull request 時執行這些檢查，並將 universal App 上傳為建置產物。選用的 Chromium 算繪器冒煙測試與完整測試狀態請見 [docs/TESTING.zh-TW.md](docs/TESTING.zh-TW.md)。
 
-```sh
-npm install --prefix /tmp/textap-check playwright@1.58.2
-/tmp/textap-check/node_modules/.bin/playwright install chromium
-NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
-```
-
-這些只是開發工具，不是 App 的依賴。冒煙測試會檢查 PNG 輸出、透明留白、黑色像素、拒絕不支援的指令、結構化輸入隔離，以及沒有任何網路請求。
-
-GitHub Actions 會在 `macos-latest` 上執行 Python 與 macOS 檢查，並上傳 universal App。
-
-### 測試狀態
-
-本專案在 Linux/WSL 上撰寫。Linux 驗證已通過 Python 資源／政策／plist 檢查、JavaScript 與 shell 語法檢查，以及針對內建算繪器的 Chromium 冒煙測試。
-
-2026-12-15 於實機測試（macOS 27.0.1、Apple Silicon）：
-
-| 項目 | 結果 |
-| --- | --- |
-| `validate.py` | 通過 |
-| Universal 建置 | 通過：x86_64 + arm64、最低 macOS 13.0、`codesign --verify` 正常 |
-| `swift test` | 5/5 通過（正規化與實際 WKWebView PNG 測試） |
-| x86_64 算繪 | 在 Rosetta 下通過 |
-| 服務 | 安裝後已註冊；**Render LaTeX** 會開啟預覽 |
-| 預覽 | 有效數學式正確算繪；無效輸入顯示錯誤並停用 Copy/Save |
-| Copy PNG | 剪貼簿中的 PNG 為 2× 解析度、透明背景 |
-| Save PNG | 正常 |
-| 深色模式 | 預覽仍清楚可讀 |
-| 選取內容不變 | 未宣告 `NSReturnTypes`，服務無法取代選取內容 |
-| 離線 | 由 CSP（`connect-src 'none'`）與停用套件載入保證；尚未在斷網狀態下實測 |
-| 首次啟動對話框開啟時呼叫服務 | 對話框會關閉、預覽正常開啟，App 不會卡住 |
-
-尚未測試：Intel 實機、macOS 13、鍵盤無障礙操作，以及經公證的散布版本。連結器會警告 `libswiftCompatibilityPacks.a` 缺少 x86_64；x86_64 版本在 Rosetta 下運作正常，但仍需在 Intel 實機上確認。
+## 授權
 
 App 程式碼採 MIT 授權；MathJax 另採 Apache 2.0 授權。詳見[第三方聲明](THIRD_PARTY_NOTICES.md)。
