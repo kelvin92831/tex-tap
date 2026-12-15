@@ -6,14 +6,14 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Portable asset and policy checks
         run: python3 scripts/validate.py
       - name: Native parser and WebKit rendering tests
         run: swift test
       - name: Universal app bundle
         run: bash scripts/build-app.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: TeXTap-universal
           path: dist/TeXTap.app
