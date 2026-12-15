@@ -33,6 +33,7 @@ These are development-only tools, not app dependencies.
 | `validate.py` | Passed |
 | Universal build | Passed: x86_64 + arm64, minimum macOS 13.0, `codesign --verify` OK |
 | `swift test` | Passed on Apple Silicon (macOS 27) and in CI on Intel (macOS 15) |
+| Install from Release | Browser download, move to Applications and **Open Anyway** work as described in the README |
 | Services | Registered after install; **Render LaTeX** opens a preview |
 | Preview | Valid formulas render; invalid input shows an error with Copy/Save disabled |
 | Copy PNG | Clipboard PNG is 2× resolution with a transparent background |

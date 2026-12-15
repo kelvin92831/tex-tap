@@ -33,6 +33,7 @@ NODE_PATH=/tmp/textap-check/node_modules node scripts/browser-test.cjs
 | `validate.py` | 通過 |
 | Universal 建置 | 通過：x86_64 + arm64、最低 macOS 13.0、`codesign --verify` 正常 |
 | `swift test` | 在 Apple Silicon（macOS 27）通過；CI 在 Intel（macOS 15）通過 |
+| 從 Release 安裝 | 以瀏覽器下載、移到 Applications、**強制打開**，流程與 README 說明一致 |
 | 服務 | 安裝後已註冊；**Render LaTeX** 會開啟預覽 |
 | 預覽 | 有效數學式正確算繪；無效輸入顯示錯誤並停用 Copy/Save |
 | Copy PNG | 剪貼簿中的 PNG 為 2× 解析度、透明背景 |
