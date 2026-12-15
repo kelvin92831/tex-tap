@@ -26,6 +26,6 @@ assert 'innerHTML' not in js
 build_script = (root / 'scripts/build-app.sh').read_text()
 lipo_checks = [shlex.split(line) for line in build_script.splitlines()
                if line.lstrip().startswith('lipo ') and '-verify_arch' in line]
-assert lipo_checks == [['lipo', '$app/Contents/MacOS/TeXTap', '-verify_arch', 'arm64', 'x86_64']], \
-    'lipo verification must put the app binary before -verify_arch, followed by both architectures'
+assert lipo_checks == [['lipo', '$app/Contents/MacOS/TeXTap', '-verify_arch', arch] for arch in ('arm64', 'x86_64')], \
+    'lipo must verify arm64 and x86_64 separately, with the app binary before -verify_arch'
 print('PASS: MathJax checksum/license, Services plist, local script assets, CSP, package allowlist and lipo verification syntax')
