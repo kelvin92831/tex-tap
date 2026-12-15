@@ -4,6 +4,8 @@ English | [繁體中文](README.zh-TW.md)
 
 A native macOS 13+ app that renders selected LaTeX math through **Services → Render LaTeX**. Supports Intel and Apple Silicon. The source selection is never replaced. Copy PNG explicitly replaces the clipboard with the resulting image.
 
+<p align="center"><img src="docs/images/preview.png" width="640" alt="TeXTap preview window showing the rendered Gaussian integral with Copy PNG, Save PNG and Close buttons"></p>
+
 ## Install
 
 1. Download `TeXTap-vX.Y.Z.zip` from [Releases](../../releases/latest) and unzip it.

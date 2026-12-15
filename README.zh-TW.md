@@ -4,6 +4,8 @@
 
 原生 macOS 13 以上的 App，透過 **服務 → Render LaTeX** 將選取的 LaTeX 數學式算繪成圖片。支援 Intel 與 Apple Silicon。原本選取的文字永遠不會被取代；只有按下 Copy PNG 時才會以產生的圖片取代剪貼簿內容。
 
+<p align="center"><img src="docs/images/preview.png" width="640" alt="TeXTap 預覽視窗，顯示算繪後的高斯積分與 Copy PNG、Save PNG、Close 按鈕"></p>
+
 ## 安裝
 
 1. 從 [Releases](../../releases/latest) 下載 `TeXTap-vX.Y.Z.zip` 並解壓縮。
