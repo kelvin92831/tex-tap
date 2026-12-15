@@ -69,6 +69,8 @@ swift test                  # macOS：正規化與實際 WKWebView PNG 測試
 bash scripts/build-app.sh   # macOS：universal bundle 與簽署檢查
 ```
 
+App 圖示由 `scripts/make-icon.swift` 繪製；修改後執行 `swift scripts/make-icon.swift` 重新產生 `Assets/AppIcon.icns`。
+
 GitHub Actions 會在每次 push 與 pull request 時執行這些檢查，並將 universal App 上傳為建置產物。選用的 Chromium 算繪器冒煙測試與完整測試狀態請見 [docs/TESTING.zh-TW.md](docs/TESTING.zh-TW.md)。
 
 ## 授權

@@ -1,20 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-<key>CFBundleExecutable</key><string>TeXTap</string>
-<key>CFBundleIdentifier</key><string>app.textap.TeXTap</string>
-<key>CFBundleName</key><string>TeXTap</string>
-<key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>LSMinimumSystemVersion</key><string>13.0</string>
-<key>NSHighResolutionCapable</key><true/>
-<key>NSServices</key><array><dict>
-<key>NSMenuItem</key><dict><key>default</key><string>Render LaTeX</string></dict>
-<key>NSMessage</key><string>renderLaTeX</string>
-<key>NSPortName</key><string>TeXTap</string>
-<key>NSSendTypes</key><array><string>public.utf8-plain-text</string><string>NSStringPboardType</string></array>
-<key>NSRequiredContext</key><dict/>
-<key>NSServiceDescription</key><string>Render selected LaTeX math as a PNG locally.</string>
-</dict></array>
-</dict></plist>
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>TeXTap</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.textap.TeXTap</string>
+	<key>CFBundleName</key>
+	<string>TeXTap</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>Render LaTeX</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>renderLaTeX</string>
+			<key>NSPortName</key>
+			<string>TeXTap</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.utf8-plain-text</string>
+				<string>NSStringPboardType</string>
+			</array>
+			<key>NSServiceDescription</key>
+			<string>Render selected LaTeX math as a PNG locally.</string>
+		</dict>
+	</array>
+</dict>
+</plist>

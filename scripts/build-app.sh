@@ -18,6 +18,7 @@ for arch in arm64 x86_64; do
 done
 lipo -create "$stage/arm64/TeXTap" "$stage/x86_64/TeXTap" -output "$app/Contents/MacOS/TeXTap"
 cp TeXTap-Info.plist "$app/Contents/Info.plist"
+cp Assets/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 # Renderer resolves installed resources here before the SwiftPM development fallback.
 cp -R "$stage/arm64/TeXTap_TeXTap.bundle" "$app/Contents/Resources/"
 codesign --force --sign - "$app"
