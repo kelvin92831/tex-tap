@@ -33,7 +33,7 @@ body:
     attributes:
       label: TeXTap version / TeXTap 版本
       description: Finder → TeXTap.app → Get Info, or the release you downloaded. / 在 Finder 對 TeXTap.app 按「取得資訊」，或下載的 Release 版本。
-      placeholder: v0.1.2
+      placeholder: v0.2.0
     validations:
       required: true
   - type: input
